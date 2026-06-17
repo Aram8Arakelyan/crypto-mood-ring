@@ -15,7 +15,7 @@
 //     news:      [ {title,source,link,date} ]
 //   }
 
-export const BASE_URL = 'https://openapiv1.coinstats.app';
+export const BASE_URL = 'https://api.coinstats.app';
 
 // --- tiny helpers ----------------------------------------------------------
 
