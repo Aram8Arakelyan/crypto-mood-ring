@@ -1,0 +1,18 @@
+# Secrets — your CoinStats API key must NEVER be committed
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor / tooling noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+.claude/
+_site/

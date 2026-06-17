@@ -1,0 +1,33 @@
+{
+  "name": "crypto-mood-ring",
+  "version": "1.0.0",
+  "description": "A live crypto market mood ring — the whole dashboard shifts color with the market's Fear & Greed index. Zero-dependency static site powered by the CoinStats API.",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/fetch-data.mjs && node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "crypto",
+    "cryptocurrency",
+    "coinstats",
+    "coinstats-api",
+    "fear-and-greed",
+    "market-sentiment",
+    "bitcoin",
+    "dashboard",
+    "github-pages"
+  ],
+  "author": "Aram Arakelyan (https://github.com/Aram8Arakelyan)",
+  "license": "MIT",
+  "homepage": "https://github.com/Aram8Arakelyan/crypto-mood-ring",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aram8Arakelyan/crypto-mood-ring.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

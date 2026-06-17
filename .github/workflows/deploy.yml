@@ -1,0 +1,71 @@
+name: Deploy Crypto Mood Ring
+
+# Builds a fresh data.json from the CoinStats API and deploys the static site
+# to GitHub Pages. The API key lives ONLY in the repo secret COINSTATS_API_KEY
+# and is never written to the repo or exposed to the browser.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+  schedule:
+    # Every 6 hours. The Fear & Greed index only moves ~daily, and this keeps
+    # us comfortably inside the CoinStats free tier (20k credits/month).
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment; let an in-flight run finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch fresh CoinStats snapshot
+        # If the secret is missing or the API hiccups, keep going and ship the
+        # committed data.json so the site still deploys.
+        continue-on-error: true
+        env:
+          COINSTATS_API_KEY: ${{ secrets.COINSTATS_API_KEY }}
+        run: node scripts/fetch-data.mjs
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css app.js data.json _site/
+          cp assets/*.js _site/assets/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
